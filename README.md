@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# FileSure — CIN & LLPIN Checker
 
-# Run and deploy your AI Studio app
+Browser-only structural validator and decoder for Indian Corporate Identity Numbers (CIN) and LLP Identification Numbers (LLPIN). Paste identifiers or import a CSV, and get an instant decode of state, incorporation year, listing status, NIC industry code, company classification, and registration number — plus format errors and duplicate detection.
 
-This contains everything you need to run your app locally.
+All processing happens locally in the browser. No server, no uploads, no API keys.
 
-View your app in AI Studio: https://ai.studio/apps/50c06fd5-926b-4391-9d24-a155e7438135
+## Run locally
 
-## Run Locally
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-**Prerequisites:**  Node.js
+## Scripts
 
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Type-check with `tsc --noEmit` |
+| `npm test` | Run engine regression tests |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Scope
+
+Validation covers format structure, code lengths, year bounds, and recognised state / NIC / classification mappings. A structurally valid identifier does **not** confirm active registration on official government records.
+
+## Stack
+
+Vite + React 19 + TypeScript + Tailwind CSS 4.

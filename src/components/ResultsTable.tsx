@@ -44,7 +44,14 @@ export function ResultsTable({
             return (
               <tr
                 key={result.id}
+                tabIndex={0}
                 onClick={() => onSelect(result)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onSelect(result);
+                  }
+                }}
                 className="cursor-pointer transition-colors hover:bg-[#FAF8FF]"
               >
                 <td className="py-3 pl-5 pr-3 align-top">
@@ -220,9 +227,9 @@ export function ResultsTable({
                       title="Copy identifier"
                     >
                       {isCopied ? (
-                        <Check className="h-4 w-4 text-[#15803D]" />
+                        <Check className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
                       ) : (
-                        <Copy className="h-4 w-4" />
+                        <Copy className="h-4 w-4" aria-hidden="true" />
                       )}
                     </button>
                     <button

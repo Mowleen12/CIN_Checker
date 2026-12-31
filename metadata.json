@@ -1,6 +1,0 @@
-{
-  "name": "FileSure — CIN & LLPIN Checker",
-  "description": "Decode and validate Indian Corporate Identity Numbers (CIN) and LLP Identification Numbers (LLPIN) locally in your browser. Inspect structure, state codes, incorporation years, NIC activity codes, and export results to CSV.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -6,7 +6,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ValidationResult, ValidationStatus } from '../types/identifier';
 import { StatusBadge } from './StatusBadge';
 
@@ -41,19 +41,51 @@ export function DetailDrawer({
   copiedIdentifier,
   copiedSummary,
 }: DetailDrawerProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!result) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+
+    const focusables = () =>
+      dialog?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ) ?? [];
+
+    const raf = window.requestAnimationFrame(() => {
+      const preferred = dialog?.querySelector<HTMLElement>('[data-drawer-close]');
+      (preferred ?? focusables()[0])?.focus();
+    });
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !dialog?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKey);
     return () => {
+      window.cancelAnimationFrame(raf);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
+      previouslyFocused?.focus();
     };
   }, [result, onClose]);
 
@@ -63,6 +95,7 @@ export function DetailDrawer({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
@@ -111,6 +144,7 @@ export function DetailDrawer({
 
           <button
             type="button"
+            data-drawer-close
             onClick={onClose}
             aria-label="Close details"
             className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#E5E0F2] text-[#625877] transition-colors hover:bg-[#F3F0FF] hover:text-[#221A35] shrink-0"
@@ -120,7 +154,7 @@ export function DetailDrawer({
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 space-y-6">
           {/* Distinction of 3 validation layers */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-[7px] border border-[#E5E0F2] bg-[#FAF8FF] p-3">

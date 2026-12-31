@@ -26,6 +26,35 @@ import type { ResultFilter, ValidationResult } from './types/identifier';
 
 const PAGE_SIZE = 100;
 
+type ToastAction = { label: string; run: () => void };
+type ToastState = { message: string; action?: ToastAction };
+
+const RESULT_FILTERS: readonly ResultFilter[] = [
+  'all',
+  'valid',
+  'warning',
+  'invalid',
+  'company',
+  'llp',
+];
+
+function readUrlState(): {
+  filter: ResultFilter;
+  q: string;
+  page: number;
+} {
+  const params = new URLSearchParams(window.location.search);
+  const filter = params.get('filter');
+  const page = Number(params.get('page'));
+  return {
+    filter: RESULT_FILTERS.includes(filter as ResultFilter)
+      ? (filter as ResultFilter)
+      : 'all',
+    q: params.get('q') ?? '',
+    page: Number.isFinite(page) && page > 1 ? Math.floor(page) : 1,
+  };
+}
+
 async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -60,29 +89,31 @@ export default function App() {
   const [progress, setProgress] = useState(0);
   const [inputError, setInputError] = useState<string | null>(null);
 
-  const [activeFilter, setActiveFilter] = useState<ResultFilter>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [activeFilter, setActiveFilter] = useState<ResultFilter>(
+    () => readUrlState().filter
+  );
+  const [searchQuery, setSearchQuery] = useState(() => readUrlState().q);
+  const [currentPage, setCurrentPage] = useState(() => readUrlState().page);
 
   const [selectedResult, setSelectedResult] = useState<ValidationResult | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedDrawerId, setCopiedDrawerId] = useState(false);
   const [copiedDrawerSummary, setCopiedDrawerSummary] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toast, setToast] = useState<ToastState | null>(null);
 
   const resultsRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<number | null>(null);
   const validationRunIdRef = useRef(0);
 
-  const showToast = useCallback((message: string) => {
-    setToastMessage(message);
+  const showToast = useCallback((message: string, action?: ToastAction) => {
+    setToast({ message, action });
     if (toastTimerRef.current) {
       window.clearTimeout(toastTimerRef.current);
     }
     toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage(null);
-    }, 2600);
+      setToast(null);
+    }, action ? 6000 : 2600);
   }, []);
 
   useEffect(() => {
@@ -97,8 +128,6 @@ export default function App() {
     setResults(null);
     setActiveSource(null);
     setSelectedResult(null);
-    setActiveFilter('all');
-    setSearchQuery('');
     setCurrentPage(1);
     setCopiedId(null);
     setCopiedAll(false);
@@ -166,9 +195,30 @@ export default function App() {
     return filteredResults.slice(start, start + PAGE_SIZE);
   }, [filteredResults, safePage]);
 
+  // Keep filter/search/page in the URL so results are shareable
   useEffect(() => {
+    const params = new URLSearchParams();
+    if (activeFilter !== 'all') params.set('filter', activeFilter);
+    const q = searchQuery.trim();
+    if (q) params.set('q', q);
+    if (currentPage > 1) params.set('page', String(currentPage));
+    const qs = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      qs ? `${window.location.pathname}?${qs}` : window.location.pathname
+    );
+  }, [activeFilter, searchQuery, currentPage]);
+
+  const handleFilterChange = (filter: ResultFilter) => {
+    setActiveFilter(filter);
     setCurrentPage(1);
-  }, [activeFilter, searchQuery, results]);
+  };
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    setCurrentPage(1);
+  };
 
   const runValidation = useCallback(
     async (raw: string, sourceName: string | null = null) => {
@@ -292,11 +342,45 @@ export default function App() {
     resetResultsState();
   };
 
+  const clearedSnapshotRef = useRef<{
+    results: ValidationResult[];
+    source: string | null;
+    filter: ResultFilter;
+    query: string;
+  } | null>(null);
+
   const handleClearResults = () => {
+    if (results && results.length > 0) {
+      clearedSnapshotRef.current = {
+        results,
+        source: activeSource,
+        filter: activeFilter,
+        query: searchQuery,
+      };
+    }
     validationRunIdRef.current += 1;
     setIsProcessing(false);
     setProgress(0);
     resetResultsState();
+    const clearedCount = results?.length ?? 0;
+    showToast(
+      clearedCount > 0
+        ? `Cleared ${clearedCount.toLocaleString()} result${clearedCount === 1 ? '' : 's'}`
+        : 'Results cleared',
+      {
+        label: 'Undo',
+        run: () => {
+          const snapshot = clearedSnapshotRef.current;
+          if (!snapshot) return;
+          clearedSnapshotRef.current = null;
+          setResults(snapshot.results);
+          setActiveSource(snapshot.source);
+          setActiveFilter(snapshot.filter);
+          setSearchQuery(snapshot.query);
+          setCurrentPage(1);
+        },
+      }
+    );
   };
 
   const handleCopyRow = async (item: ValidationResult) => {
@@ -355,10 +439,22 @@ export default function App() {
   };
 
   return (
-    <div id="checker" className="flex min-h-screen flex-col bg-[#FAF8FF] text-[#221A35]">
+    <div
+      id="checker"
+      className="flex min-h-screen flex-col scroll-mt-16 bg-[#FAF8FF] text-[#221A35]"
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[7px] focus:bg-[#3B1E6E] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
       <Header />
 
-      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-6 pb-8 sm:px-6 sm:pt-8 lg:px-8"
+      >
         <Breadcrumb />
 
         {/* Page Title */}
@@ -416,16 +512,16 @@ export default function App() {
                 <SummaryStrip
                   summary={summary}
                   activeFilter={activeFilter}
-                  onSelectFilter={setActiveFilter}
+                  onSelectFilter={handleFilterChange}
                 />
 
                 <div>
                   <ResultsToolbar
                     summary={summary}
                     activeFilter={activeFilter}
-                    onFilterChange={setActiveFilter}
+                    onFilterChange={handleFilterChange}
                     searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
+                    onSearchChange={handleSearchChange}
                     onCopyAll={() => void handleCopyAll()}
                     copiedAll={copiedAll}
                     onExportCsv={handleExportCsv}
@@ -447,8 +543,8 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => {
-                          setActiveFilter('all');
-                          setSearchQuery('');
+                          handleFilterChange('all');
+                          handleSearchChange('');
                         }}
                         className="mt-4 inline-flex h-9 items-center justify-center rounded-[6px] border border-[#D0C6EA] bg-white px-3.5 text-[13px] font-medium text-[#3B1E6E] transition-colors hover:bg-[#FAF8FF]"
                       >
@@ -497,7 +593,7 @@ export default function App() {
                               aria-label="Previous page"
                               className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#D0C6EA] bg-white text-[#3B1E6E] transition-colors hover:bg-[#FAF8FF] disabled:opacity-40"
                             >
-                              <ChevronLeft className="h-4 w-4" />
+                              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                             </button>
                             <button
                               type="button"
@@ -508,7 +604,7 @@ export default function App() {
                               aria-label="Next page"
                               className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#D0C6EA] bg-white text-[#3B1E6E] transition-colors hover:bg-[#FAF8FF] disabled:opacity-40"
                             >
-                              <ChevronRight className="h-4 w-4" />
+                              <ChevronRight className="h-4 w-4" aria-hidden="true" />
                             </button>
                           </div>
                         )}
@@ -542,13 +638,25 @@ export default function App() {
       />
 
       {/* Subtle Copy / Export Toast */}
-      {toastMessage && (
+      {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="animate-fade-in fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-[7px] border border-[#5B21B6] bg-[#3B1E6E] px-4 py-2.5 text-[13px] font-medium text-white shadow-lg whitespace-nowrap max-w-[92vw] truncate"
+          className="animate-fade-in fixed bottom-5 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-3 rounded-[7px] border border-[#5B21B6] bg-[#3B1E6E] px-4 py-2.5 text-[13px] font-medium text-white shadow-lg"
         >
-          {toastMessage}
+          <span className="truncate">{toast.message}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                toast.action?.run();
+                setToast(null);
+              }}
+              className="shrink-0 rounded-[5px] border border-white/40 px-2 py-0.5 text-[12px] font-semibold text-white transition-colors hover:bg-white/15"
+            >
+              {toast.action.label}
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -237,7 +237,7 @@ export function InputWorkspace({
           disabled={isProcessing}
           aria-invalid={Boolean(inputError)}
           aria-describedby={inputError ? 'identifier-input-error' : 'identifier-input-hint'}
-          className={`font-mono-code block w-full min-h-[156px] max-h-[420px] resize-y rounded-[8px] border bg-white px-4 py-3 text-[14px] leading-[1.65] tracking-[0.02em] text-[#221A35] placeholder:text-[#8F85A3] transition-colors focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15 disabled:bg-[#FAF8FF] disabled:text-[#625877] ${
+          className={`font-mono-code block w-full min-h-[156px] max-h-[420px] resize-y rounded-[8px] border bg-white px-4 py-3 text-[14px] leading-[1.65] tracking-[0.02em] text-[#221A35] placeholder:text-[#8F85A3] transition-colors focus:border-[#7C3AED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/15 disabled:bg-[#FAF8FF] disabled:text-[#625877] ${
             inputError ? 'border-[#DC2626]' : 'border-[#D8D0EE]'
           }`}
         />
@@ -309,10 +309,17 @@ export function InputWorkspace({
       {isProcessing && (
         <div className="mt-4" aria-live="polite">
           <div className="flex items-center justify-between text-[12px] font-medium text-[#625877] mb-1.5">
-            <span>Validating identifiers locally...</span>
+            <span>Validating identifiers locally…</span>
             <span className="tabular-nums">{progress}%</span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EDE9FE]">
+          <div
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[#EDE9FE]"
+            role="progressbar"
+            aria-label="Validation progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
             <div
               className="h-full bg-[#7C3AED] transition-transform duration-150 ease-out origin-left"
               style={{ transform: `scaleX(${Math.max(progress, 4) / 100})` }}
@@ -339,7 +346,7 @@ export function InputWorkspace({
           disabled={isProcessing}
           className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-[7px] bg-[#7C3AED] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
         >
-          <span>{isProcessing ? 'Checking...' : 'Check Identifiers'}</span>
+          <span>{isProcessing ? 'Checking…' : 'Check Identifiers'}</span>
           {!isProcessing && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>

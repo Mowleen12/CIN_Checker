@@ -84,7 +84,7 @@ export function CsvImportPreview({
               id="csv-column-select"
               value={selectedColumn}
               onChange={(e) => setSelectedColumn(Number(e.target.value))}
-              className="h-9 w-full rounded-[6px] border border-[#D0C6EA] bg-white px-2.5 text-[13px] text-[#221A35] transition-colors focus:border-[#7C3AED] focus:outline-none"
+              className="h-9 w-full rounded-[6px] border border-[#D0C6EA] bg-white px-2.5 text-[13px] text-[#221A35] transition-colors focus:border-[#7C3AED] focus-visible:border-[#7C3AED]"
             >
               {csvDoc.columnLabels.map((label, idx) => (
                 <option key={`${label}-${idx}`} value={idx}>
