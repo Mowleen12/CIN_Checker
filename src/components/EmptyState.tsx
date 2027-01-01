@@ -21,7 +21,7 @@ export function EmptyState({ onLoadAndRun }: EmptyStateProps) {
         No identifiers checked yet
       </h3>
       <p className="mx-auto mt-1.5 max-w-[540px] text-[14px] leading-[1.6] text-[#625877]">
-        Paste one or more 21-character CINs or 7-character LLPINs above, or import a CSV file to
+        Paste one or more 21-character CINs above, or import a CSV file to
         review and validate every identifier at once.
       </p>
 
@@ -29,8 +29,6 @@ export function EmptyState({ onLoadAndRun }: EmptyStateProps) {
         <span className="font-mono-code text-[#3B1E6E]">L17110MH1973PLC019786</span>
         <span aria-hidden="true" className="text-[#D0C6EA]">·</span>
         <span className="font-mono-code text-[#3B1E6E]">U72900DL2020PTC123456</span>
-        <span aria-hidden="true" className="text-[#D0C6EA]">·</span>
-        <span className="font-mono-code text-[#3B1E6E]">AAA-1234</span>
       </div>
 
       <div className="mt-6">

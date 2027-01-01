@@ -34,7 +34,7 @@ export function generateCsvContent(results: ValidationResult[]): string {
     'Company Type',
     'Industry / NIC Code',
     'NIC Division',
-    'Registration / Serial Number',
+    'Registration Number',
     'Duplicate',
     'Errors and Warnings',
     'Status',
@@ -57,7 +57,7 @@ export function generateCsvContent(results: ValidationResult[]): string {
     r.cin?.companyType ?? 'Not encoded',
     r.cin?.nicCode ?? 'Not encoded',
     r.cin?.nicDivision ?? (r.cin ? 'Unmapped' : 'Not encoded'),
-    r.cin?.registrationNumber ?? r.llpin?.serialNumber ?? '',
+    r.cin?.registrationNumber ?? '',
     r.isDuplicate ? `Duplicate of line ${r.duplicateOfLine}` : 'No',
     getIssueSummaryText(r),
     r.status === 'invalid' ? 'Invalid' : 'Valid',
@@ -86,7 +86,7 @@ export function downloadResultsCsv(
     : '';
   const downloadName = sanitizedBase
     ? `${sanitizedBase}-results-${dateStamp}.csv`
-    : `filesure-cin-llpin-results-${dateStamp}.csv`;
+    : `cin-checker-results-${dateStamp}.csv`;
 
   const link = document.createElement('a');
   link.href = url;

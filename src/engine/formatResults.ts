@@ -26,10 +26,6 @@ export function formatSingleResultForCopy(result: ValidationResult): string {
     parts.push(`Company Type: ${result.cin.companyType ? `${result.cin.companyType} (${result.cin.classificationCode})` : result.cin.classificationCode}`);
     parts.push(`NIC Activity Code: ${result.cin.nicCode}${result.cin.nicDivision ? ` (${result.cin.nicDivision})` : ''}`);
     parts.push(`Registration Number: ${result.cin.registrationNumber}`);
-  } else if (result.llpin) {
-    parts.push(`Series Prefix: ${result.llpin.prefix}`);
-    parts.push(`Sequential Number: ${result.llpin.serialNumber}`);
-    parts.push('Note: State, incorporation year, listing status, and company type are not encoded in LLPINs.');
   }
 
   if (result.issues.length > 0) {
@@ -54,7 +50,7 @@ export function formatResultsAsTsv(results: ValidationResult[]): string {
     'Classification Code',
     'Company Type',
     'NIC Code',
-    'Registration / Serial No.',
+    'Registration No.',
     'Duplicate',
     'Issues',
   ].join('\t');
@@ -72,7 +68,7 @@ export function formatResultsAsTsv(results: ValidationResult[]): string {
     r.cin?.classificationCode ?? 'Not encoded',
     r.cin?.companyType ?? 'Not encoded',
     r.cin?.nicCode ?? 'Not encoded',
-    r.cin?.registrationNumber ?? r.llpin?.serialNumber ?? '—',
+    r.cin?.registrationNumber ?? '—',
     r.isDuplicate ? `Yes (line ${r.duplicateOfLine})` : 'No',
     getIssueSummaryText(r),
   ].join('\t'));

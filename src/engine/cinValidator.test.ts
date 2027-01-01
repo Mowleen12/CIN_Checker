@@ -239,15 +239,7 @@ test('Pure lowercase normalizes cleanly; spacing warning, unmapped NIC division,
   }
 });
 
-// 9. LLPIN and Foreign LLPIN sanity checks
-test('LLPIN and Foreign LLPIN validation preserved', () => {
-  assert.equal(validateSingleIdentifier('AAA-1234', 1, 0).status, 'valid');
-  assert.equal(validateSingleIdentifier('F00421', 1, 0).status, 'valid');
-  assert.equal(validateSingleIdentifier('123-ABCD', 1, 0).status, 'invalid');
-  assert.equal(validateSingleIdentifier('AAA-0000', 1, 0).status, 'invalid');
-});
-
-// 10. Official verification never claimed
+// 9. Official verification never claimed
 test('Every result explicitly marks officialVerification as not_verified', () => {
   const valid = validateCin('L17110MH1973PLC019786', 1, 't');
   const invalid = validateCin('U72900ZZ1899XYZ000000', 1, 't');

@@ -52,22 +52,15 @@ export function SummaryStrip({
       subtext: 'CIN format',
       valueColor: 'text-[#3B1E6E]',
     },
-    {
-      id: 'llp',
-      label: 'LLPs',
-      value: summary.llps,
-      subtext: 'LLPIN / FLLPIN',
-      valueColor: 'text-[#3B1E6E]',
-    },
   ];
 
   return (
     <div
       role="group"
       aria-label="Validation summary"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
     >
-      {cards.map((card, index) => {
+      {cards.map((card) => {
         const isActive = activeFilter === card.id;
         return (
           <button
@@ -75,8 +68,6 @@ export function SummaryStrip({
             type="button"
             onClick={() => onSelectFilter(card.id)}
             className={`group rounded-[8px] border bg-white px-4 py-3.5 text-left transition-colors ${
-              index === 4 ? 'col-span-2 sm:col-span-1' : ''
-            } ${
               isActive
                 ? 'border-[#7C3AED] bg-[#F5F3FF]'
                 : 'border-[#E5E0F2] hover:border-[#D0C6EA] hover:bg-[#FAF8FF]'

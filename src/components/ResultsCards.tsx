@@ -120,24 +120,6 @@ export function ResultsCards({
                   </dd>
                 </div>
               </dl>
-            ) : result.llpin ? (
-              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#F3F0FF] pt-3 text-[12px]">
-                <div>
-                  <dt className="text-[#8F85A3]">Prefix</dt>
-                  <dd className="font-mono-code font-medium text-[#221A35]">
-                    {result.llpin.prefix}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[#8F85A3]">Sequential no.</dt>
-                  <dd className="font-mono-code font-medium text-[#221A35]">
-                    {result.llpin.serialNumber}
-                  </dd>
-                </div>
-                <div className="col-span-2 text-[11px] text-[#625877]">
-                  State, year, listing status, and company type are not encoded in LLPINs.
-                </div>
-              </dl>
             ) : null}
 
             {result.issues.length > 0 && (

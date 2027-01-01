@@ -35,7 +35,6 @@ const RESULT_FILTERS: readonly ResultFilter[] = [
   'warning',
   'invalid',
   'company',
-  'llp',
 ];
 
 function readUrlState(): {
@@ -154,13 +153,6 @@ export default function App() {
       if (activeFilter === 'warning' && item.status !== 'warning') return false;
       if (activeFilter === 'invalid' && item.status !== 'invalid') return false;
       if (activeFilter === 'company' && item.entityType !== 'Company') return false;
-      if (
-        activeFilter === 'llp' &&
-        item.entityType !== 'LLP' &&
-        item.entityType !== 'Foreign LLP'
-      ) {
-        return false;
-      }
 
       if (!q) return true;
 
@@ -177,8 +169,6 @@ export default function App() {
         item.cin?.nicDivision ?? '',
         item.cin?.incorporationYearRaw ?? '',
         item.cin?.registrationNumber ?? '',
-        item.llpin?.prefix ?? '',
-        item.llpin?.serialNumber ?? '',
         ...item.issues.map((i) => i.message),
       ]
         .join(' ')
@@ -223,7 +213,7 @@ export default function App() {
   const runValidation = useCallback(
     async (raw: string, sourceName: string | null = null) => {
       if (!raw.trim()) {
-        setInputError('Please enter at least one CIN or LLPIN before checking.');
+        setInputError('Please enter at least one CIN before checking.');
         return;
       }
 
@@ -460,10 +450,10 @@ export default function App() {
         {/* Page Title */}
         <header className="mb-6 sm:mb-8">
           <h1 className="text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.02em] text-[#3B1E6E] [text-wrap:balance]">
-            CIN &amp; LLPIN Checker
+            CIN Checker
           </h1>
           <p className="mt-2 max-w-[680px] text-[15px] sm:text-[16px] font-medium leading-[1.5] text-[#221A35]">
-            Decode and validate Indian Corporate Identity Numbers and LLP Identification Numbers instantly.
+            Decode and validate Indian Corporate Identity Numbers instantly.
           </p>
           <p className="mt-1.5 max-w-[680px] text-[14px] leading-[1.6] text-[#625877]">
             Paste identifiers manually or import a CSV file to review their structure, decode encoded company information, and catch formatting errors all at once.

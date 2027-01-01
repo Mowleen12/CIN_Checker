@@ -2,7 +2,6 @@ import {
   AlertTriangle,
   Check,
   Copy,
-  Info,
   X,
   XCircle,
 } from 'lucide-react';
@@ -236,47 +235,7 @@ export function DetailDrawer({
                   ))}
                 </div>
               </div>
-            ) : result.llpin ? (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {result.segments.map((segment, index) => (
-                  <div key={segment.id} className="flex items-center gap-2">
-                    <div
-                      className={`rounded-[6px] border px-3.5 py-2 text-center ${SEGMENT_TONE[segment.status]}`}
-                    >
-                      <div className="font-mono-code text-[16px] font-semibold tracking-[0.06em]">
-                        {segment.value}
-                      </div>
-                      <div className="mt-0.5 text-[11px] font-medium opacity-80">
-                        {segment.label}
-                      </div>
-                    </div>
-                    {!result.llpin?.isForeignLlp && index === 0 && (
-                      <span
-                        aria-hidden="true"
-                        className="font-mono-code text-[18px] text-[#8F85A3]"
-                      >
-                        -
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
             ) : null}
-
-            {/* LLPIN transparency note */}
-            {result.llpin && (
-              <div className="mt-3 flex items-start gap-2.5 rounded-[7px] border border-[#DDD6FE] bg-[#F5F3FF] p-3 text-[12px] leading-[1.55] text-[#3B1E6E]">
-                <Info
-                  className="h-4 w-4 shrink-0 text-[#7C3AED] mt-0.5"
-                  aria-hidden="true"
-                />
-                <p>
-                  Unlike a CIN, an Indian LLPIN does <strong>not</strong> encode state,
-                  incorporation year, listing status, NIC industry code, or company
-                  classification. These fields cannot be inferred from the identifier alone.
-                </p>
-              </div>
-            )}
 
             {/* Segment-by-segment explanations */}
             {result.segments.length > 0 && (
@@ -365,7 +324,7 @@ export function DetailDrawer({
 
           {/* Honest verification notice (no external link) */}
           <div className="rounded-[7px] border border-[#E5E0F2] bg-[#FAF8FF] p-3.5 text-[12px] leading-[1.6] text-[#625877]">
-            A structurally valid identifier only confirms that it follows standard CIN or LLPIN
+            A structurally valid identifier only confirms that it follows standard CIN
             formatting rules. It does not verify active registration status or official filings.
           </div>
         </div>

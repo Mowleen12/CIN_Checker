@@ -9,14 +9,12 @@ export const EXAMPLE_PRESETS: ExamplePreset[] = [
   {
     id: 'mixed',
     label: 'Mixed batch',
-    description: 'Listed company, private company, OPC, Section 8, LLP, and common formatting errors.',
+    description: 'Listed company, private company, OPC, Section 8, and common formatting errors.',
     values: [
       'L17110MH1973PLC019786',
       'U72900DL2020PTC123456',
       'U62013KA2023OPC098765',
       'U85110TN2018NPL045612',
-      'AAA-1234',
-      'AAB8452',
       'U72900ZZ2021PTC012345',
       'L17110MH1973PLC019786',
       'U72900DL2020XYZ12345',
@@ -35,12 +33,6 @@ export const EXAMPLE_PRESETS: ExamplePreset[] = [
     ],
   },
   {
-    id: 'llps',
-    label: 'LLPs only',
-    description: 'Sample 7-character LLPINs including hyphenated, compact, and foreign LLP formats.',
-    values: ['AAA-1234', 'AAB-5678', 'ACA1029', 'F00421', '123-ABCD'],
-  },
-  {
     id: 'errors',
     label: 'Error showcase',
     description: 'Examples of invalid length, bad listing code, unknown state, invalid year, and duplicates.',
@@ -51,11 +43,10 @@ export const EXAMPLE_PRESETS: ExamplePreset[] = [
       'U72900MH2020XYZ123456',
       'U72900MH2020PTC000000',
       'U72900MH2020PTC1234',
-      'AA-1234',
+      'U72900',
     ],
   },
 ];
 
 export const PLACEHOLDER_TEXT = `L17110MH1973PLC019786
-U72900DL2020PTC123456
-AAA-1234`;
+U72900DL2020PTC123456`;

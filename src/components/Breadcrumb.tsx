@@ -7,7 +7,7 @@ export function Breadcrumb() {
           /
         </li>
         <li className="text-[#3B1E6E]" aria-current="page">
-          CIN &amp; LLPIN Checker
+          CIN Checker
         </li>
       </ol>
     </nav>

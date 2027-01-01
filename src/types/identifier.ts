@@ -1,4 +1,4 @@
-export type EntityType = 'Company' | 'LLP' | 'Foreign LLP' | 'Unknown';
+export type EntityType = 'Company' | 'Unknown';
 
 export type ValidationStatus = 'valid' | 'warning' | 'invalid';
 
@@ -23,9 +23,6 @@ export interface ValidationIssue {
     | 'UNSUPPORTED_CLASSIFICATION'
     | 'INVALID_REGISTRATION_NUMBER'
     | 'ZERO_REGISTRATION_NUMBER'
-    | 'INVALID_LLPIN_FORMAT'
-    | 'INVALID_LLPIN_PREFIX'
-    | 'ZERO_LLPIN_SERIAL'
     | 'DUPLICATE_ENTRY'
     | 'NORMALIZED_FORMAT';
   severity: IssueSeverity;
@@ -36,9 +33,7 @@ export interface ValidationIssue {
     | 'state'
     | 'year'
     | 'classification'
-    | 'registration'
-    | 'prefix'
-    | 'serial';
+    | 'registration';
   message: string;
   suggestion?: string;
 }
@@ -68,12 +63,6 @@ export interface CinDecodedFields {
   registrationNumber: string;
 }
 
-export interface LlpinDecodedFields {
-  prefix: string;
-  serialNumber: string;
-  isForeignLlp: boolean;
-}
-
 export interface ValidationResult {
   id: string;
   lineNumber: number;
@@ -87,7 +76,6 @@ export interface ValidationResult {
   isDuplicate: boolean;
   duplicateOfLine?: number;
   cin?: CinDecodedFields;
-  llpin?: LlpinDecodedFields;
   segments: IdentifierSegment[];
   issues: ValidationIssue[];
 }
@@ -98,8 +86,7 @@ export interface ValidationSummary {
   warnings: number;
   invalid: number;
   companies: number;
-  llps: number;
   duplicates: number;
 }
 
-export type ResultFilter = 'all' | 'valid' | 'warning' | 'invalid' | 'company' | 'llp';
+export type ResultFilter = 'all' | 'valid' | 'warning' | 'invalid' | 'company';

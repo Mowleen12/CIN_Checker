@@ -28,7 +28,7 @@ export function ResultsTable({
             <th className="py-3 px-3 text-right">Year</th>
             <th className="py-3 px-3">Type</th>
             <th className="py-3 px-3">NIC</th>
-            <th className="py-3 px-3">Reg. / Serial</th>
+            <th className="py-3 px-3">Reg. number</th>
             <th className="py-3 px-3">Notes</th>
             <th className="py-3 pl-3 pr-5 text-right">Actions</th>
           </tr>
@@ -179,11 +179,7 @@ export function ResultsTable({
                 </td>
 
                 <td className="py-3 px-3 align-top font-mono-code text-[12px] tabular-nums whitespace-nowrap text-[#221A35]">
-                  {result.cin
-                    ? result.cin.registrationNumber
-                    : result.llpin
-                      ? result.llpin.serialNumber
-                      : '—'}
+                  {result.cin ? result.cin.registrationNumber : '—'}
                 </td>
 
                 <td className="py-3 px-3 align-top max-w-[200px]">

@@ -1,5 +1,5 @@
 /**
- * RFC-4180 aware CSV parser for client-side import of CIN and LLPIN lists.
+ * RFC-4180 aware CSV parser for client-side import of CIN lists.
  * Handles UTF-8 BOM, quoted fields, escaped quotes, embedded commas, and CRLF/LF newlines.
  */
 
@@ -14,14 +14,8 @@ export interface ParsedCsvDocument {
 
 const HEADER_KEYWORDS = [
   'cin',
-  'llpin',
-  'fllpin',
-  'cin/llpin',
-  'cin / llpin',
-  'cin_llpin',
   'cin_no',
   'cin number',
-  'llpin number',
   'identifier',
   'id',
   'registration',
@@ -31,7 +25,6 @@ const HEADER_KEYWORDS = [
 ];
 
 const CIN_LIKE_PATTERN = /^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$/i;
-const LLPIN_LIKE_PATTERN = /^[A-Z]{3}-?[0-9]{4}$|^F[0-9]{5}$/i;
 
 export function parseCsvText(rawText: string): string[][] {
   // Strip UTF-8 BOM if present
@@ -93,7 +86,7 @@ export function parseCsvText(rawText: string): string[][] {
 function looksLikeIdentifier(value: string): boolean {
   const compact = value.replace(/\s+/g, '');
   if (!compact) return false;
-  return CIN_LIKE_PATTERN.test(compact) || LLPIN_LIKE_PATTERN.test(compact);
+  return CIN_LIKE_PATTERN.test(compact);
 }
 
 function detectHeaderRow(rows: string[][]): boolean {
@@ -102,12 +95,12 @@ function detectHeaderRow(rows: string[][]): boolean {
   const anyHeaderKeyword = firstRow.some((cell) => {
     const normalized = cell.trim().toLowerCase();
     return HEADER_KEYWORDS.some(
-      (kw) => normalized === kw || normalized.includes('cin') || normalized.includes('llpin')
+      (kw) => normalized === kw || normalized.includes('cin')
     );
   });
   if (anyHeaderKeyword) return true;
 
-  // If no cell in row 0 looks like a CIN/LLPIN, and at least one cell in rows 1..10 does, treat row 0 as header
+  // If no cell in row 0 looks like a CIN, and at least one cell in rows 1..10 does, treat row 0 as header
   const firstRowLooksLikeId = firstRow.some((cell) => looksLikeIdentifier(cell));
   if (!firstRowLooksLikeId) {
     const sampleData = rows.slice(1, 11);
@@ -129,20 +122,14 @@ function detectBestColumn(
 
   if (hasHeader && rows.length > 0) {
     const headerRow = rows[0];
-    const exactMatch = headerRow.findIndex((cell) => {
-      const lower = cell.trim().toLowerCase();
-      return lower === 'cin' || lower === 'llpin' || lower === 'cin/llpin' || lower === 'cin_llpin';
-    });
-    if (exactMatch !== -1) return exactMatch;
-
     const partialMatch = headerRow.findIndex((cell) => {
       const lower = cell.trim().toLowerCase();
-      return lower.includes('cin') || lower.includes('llpin') || lower.includes('identifier');
+      return lower.includes('cin') || lower.includes('identifier');
     });
     if (partialMatch !== -1) return partialMatch;
   }
 
-  // Score columns by how many sample values look like CINs or LLPINs
+  // Score columns by how many sample values look like CINs
   const dataRows = hasHeader ? rows.slice(1, 51) : rows.slice(0, 50);
   let bestIndex = 0;
   let bestScore = -1;

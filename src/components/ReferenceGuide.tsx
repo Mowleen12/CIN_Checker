@@ -28,7 +28,7 @@ export function ReferenceGuide() {
             Identifier structure reference
           </h2>
           <p className="mt-0.5 text-[13px] text-[#625877]">
-            How Indian Corporate Identity Numbers (CIN) and LLPINs are structured.
+            How Indian Corporate Identity Numbers (CIN) are structured.
           </p>
         </div>
 
@@ -97,32 +97,16 @@ export function ReferenceGuide() {
               </div>
             </div>
 
-            <div className="border-t border-[#E5E0F2] pt-5 grid gap-5 md:grid-cols-2">
-              <div>
-                <h3 className="text-[14px] font-semibold text-[#221A35]">
-                  LLPIN structure (7 characters)
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-[1.6] text-[#625877]">
-                  Limited Liability Partnerships receive a hyphenated identifier such as{' '}
-                  <span className="font-mono-code font-medium text-[#3B1E6E]">AAA-1234</span>{' '}
-                  (3 uppercase letters + 4 digits). Foreign LLPs use an{' '}
-                  <span className="font-mono-code font-medium text-[#3B1E6E]">F</span> prefix
-                  followed by 5 digits (e.g.{' '}
-                  <span className="font-mono-code font-medium text-[#3B1E6E]">F00421</span>).
-                  LLPINs do not encode state, industry, listing status, or incorporation year.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-[14px] font-semibold text-[#221A35]">
-                  Scope of local validation
-                </h3>
-                <p className="mt-1.5 text-[13px] leading-[1.6] text-[#625877]">
-                  This tool validates format structure, code lengths, year bounds, and recognised
-                  state, NIC division, and classification mappings entirely in your browser. A
-                  structurally valid identifier does not confirm active registration on official
-                  government records.
-                </p>
-              </div>
+            <div className="border-t border-[#E5E0F2] pt-5">
+              <h3 className="text-[14px] font-semibold text-[#221A35]">
+                Scope of local validation
+              </h3>
+              <p className="mt-1.5 max-w-[720px] text-[13px] leading-[1.6] text-[#625877]">
+                This tool validates format structure, code lengths, year bounds, and recognised
+                state, NIC division, and classification mappings entirely in your browser. A
+                structurally valid identifier does not confirm active registration on official
+                government records.
+              </p>
             </div>
           </div>
         )}

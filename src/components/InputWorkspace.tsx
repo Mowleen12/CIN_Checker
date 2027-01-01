@@ -163,7 +163,7 @@ export function InputWorkspace({
             id="input-workspace-heading"
             className="text-[18px] font-semibold leading-[1.4] text-[#221A35]"
           >
-            Enter CINs or LLPINs
+            Enter CINs
           </h2>
           <p className="mt-0.5 text-[14px] text-[#625877]">
             Paste multiple identifiers one per line, or import a CSV file to review them all together.
@@ -177,7 +177,7 @@ export function InputWorkspace({
             accept=".csv,.txt,text/csv,text/plain"
             onChange={handleFileChange}
             className="sr-only"
-            aria-label="Import CSV file containing CINs or LLPINs"
+            aria-label="Import CSV file containing CINs"
           />
           <button
             type="button"
@@ -222,7 +222,7 @@ export function InputWorkspace({
 
       <div className="mt-4">
         <label htmlFor="identifier-input" className="sr-only">
-          CINs or LLPINs, one per line
+          CINs, one per line
         </label>
         <textarea
           id="identifier-input"

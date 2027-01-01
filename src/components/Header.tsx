@@ -5,7 +5,7 @@ export function Header() {
         <a
           href="#checker"
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-[#3B1E6E] transition-opacity hover:opacity-90"
-          aria-label="FileSure CIN and LLPIN Checker"
+          aria-label="CIN Checker home"
         >
           <svg
             width="28"
@@ -40,7 +40,7 @@ export function Header() {
             />
           </svg>
           <span className="text-[19px] font-bold tracking-[-0.02em] text-[#3B1E6E]">
-            File<span className="text-[#7C3AED]">Sure</span>
+            CIN <span className="text-[#7C3AED]">Checker</span>
           </span>
         </a>
 

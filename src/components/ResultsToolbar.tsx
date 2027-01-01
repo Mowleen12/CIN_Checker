@@ -32,7 +32,6 @@ export function ResultsToolbar({
     { id: 'warning', label: 'Warnings', count: summary.warnings },
     { id: 'invalid', label: 'Invalid', count: summary.invalid },
     { id: 'company', label: 'Companies', count: summary.companies },
-    { id: 'llp', label: 'LLPs', count: summary.llps },
   ];
 
   return (
@@ -126,7 +125,7 @@ export function ResultsToolbar({
             autoComplete="off"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Filter by CIN, LLPIN, state, type, or error…"
+            placeholder="Filter by CIN, state, type, or error…"
             aria-label="Search validation results"
             className="h-9 w-full rounded-[6px] border border-[#D8D0EE] bg-white pl-9 pr-8 text-[13px] text-[#221A35] placeholder:text-[#8F85A3] transition-colors focus:border-[#7C3AED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/15"
           />
